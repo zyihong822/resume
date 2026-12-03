@@ -2441,3 +2441,8 @@ button:disabled {
 .panel-head .panel-subscribe { width: auto; height: 30px; padding: 0 10px; border: 0; border-radius: 0; background: transparent; color: #667482; font-size: 13px; line-height: 28px; cursor: pointer; }
 .panel-head .panel-subscribe:hover { color: #198343; }
 .panel-head .panel-subscribe:focus-visible { outline: 2px solid #198343; outline-offset: 2px; }
+
+/* 消息中心为必选渠道，保持选中并明确显示不可操作。 */
+.scheme-page .scheme-chip:disabled { color: #8c9691; cursor: not-allowed; opacity: 1; }
+.scheme-page .scheme-chip:disabled:hover { background: transparent; }
+.scheme-page .scheme-chip:disabled .channel-check { background: #abb5af; border-color: #abb5af; color: #fff; }

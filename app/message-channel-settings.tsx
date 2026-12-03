@@ -99,7 +99,7 @@ export default function MessageChannelSettings({ notices, todos }: { notices: Se
         });
         const recipients = Array.isArray(saved.recipients) ? saved.recipients.filter((r: Recipient) => typeof r.id === 'string' && typeof r.nickname === 'string') : saved.binding?.nickname ? [{ id: 'legacy', nickname: saved.binding.nickname }] : [];
         const changedElsewhere = rows.some(({ id, item }) => popupRules[item] && typeof saved.items?.[id]?.popup === 'boolean' && typeof popupSaved[popupRules[item].id] === 'boolean' && saved.items[id].popup !== popupSaved[popupRules[item].id]);
-        setConfig({ recipients, scheme: changedElsewhere ? 'custom' : saved.scheme || 'custom', items: Object.fromEntries(rows.map(({ id, item }) => [id, { site: typeof saved.items?.[id]?.site === 'boolean' ? saved.items[id].site : true, wechat: recipients.length > 0 && id.startsWith('orderProcess:') && item !== '用户发票待上传' && saved.items?.[id]?.wechat === true, popup: popupRules[item] ? (typeof popupSaved[popupRules[item].id] === 'boolean' ? popupSaved[popupRules[item].id] : saved.items?.[id]?.popup !== false) : false, sms: saved.items?.[id]?.sms === true }])) });
+        setConfig({ recipients, scheme: changedElsewhere ? 'custom' : saved.scheme || 'custom', items: Object.fromEntries(rows.map(({ id, item }) => [id, { site: true, wechat: recipients.length > 0 && id.startsWith('orderProcess:') && item !== '用户发票待上传' && saved.items?.[id]?.wechat === true, popup: popupRules[item] ? (typeof popupSaved[popupRules[item].id] === 'boolean' ? popupSaved[popupRules[item].id] : saved.items?.[id]?.popup !== false) : false, sms: saved.items?.[id]?.sms === true }])) });
       } else {
         setConfig(current => ({ ...current, items: Object.fromEntries(rows.map(({ id, item }) => [id, { ...current.items[id], popup: popupRules[item] ? popupSaved[popupRules[item].id] !== false : false, sms: false }])) }));
       }
@@ -117,6 +117,7 @@ export default function MessageChannelSettings({ notices, todos }: { notices: Se
     } catch { setFeedback('保存失败，请检查浏览器存储设置后重试。'); return false; }
   }
   function toggle(id: string, channel: keyof Choice) {
+    if (channel === 'site') return;
     if (channel === 'wechat' && !config.recipients.length) { setPendingChoice({ kind: 'item', id }); setStep(1); setModal('bind'); return; }
     save({ ...config, scheme: 'custom', items: { ...config.items, [id]: { ...config.items[id], [channel]: !config.items[id][channel] } } });
   }
@@ -138,7 +139,7 @@ export default function MessageChannelSettings({ notices, todos }: { notices: Se
           const rule = popupRules[item];
           const channels = ['site', ...(group.key === 'orderProcess' && item !== '用户发票待上传' ? ['wechat'] : []), ...(rule ? ['popup'] : [])] as (keyof Choice)[];
           const channelLabel = (channel: keyof Choice) => channel === 'site' ? '消息中心' : channel === 'wechat' ? '微信公众号' : channel === 'popup' ? 'PC端弹窗' : '短信通知';
-          return <div className="scheme-row" key={id}><div className="scheme-row-label"><strong>{item}</strong>{rule && <button className="preview-link" onClick={() => setPreview(item)}>预览弹窗</button>}</div>{timingHints[item] && <p className="timing-hint">{timingHints[item]}</p>}<div className="scheme-channels"><span className="scheme-channels-label">通知渠道</span><div className="scheme-chips">{channels.map(channel => <button key={channel} type="button" disabled={!ready} aria-pressed={!!row?.[channel]} aria-label={`${item} ${channelLabel(channel)}`} className={`scheme-chip ${row?.[channel] ? 'selected' : ''}`} onClick={() => toggle(id, channel)}><span className="channel-check" aria-hidden="true">{row?.[channel] ? "✓" : ""}</span><ChannelIcon channel={channel} />{channelLabel(channel)}</button>)}</div></div></div>;
+          return <div className="scheme-row" key={id}><div className="scheme-row-label"><strong>{item}</strong>{rule && <button className="preview-link" onClick={() => setPreview(item)}>预览弹窗</button>}</div>{timingHints[item] && <p className="timing-hint">{timingHints[item]}</p>}<div className="scheme-channels"><span className="scheme-channels-label">通知渠道</span><div className="scheme-chips">{channels.map(channel => <button key={channel} type="button" disabled={!ready || channel === 'site'} aria-pressed={channel === 'site' || !!row?.[channel]} title={channel === 'site' ? '系统通知默认开启，不可关闭' : undefined} aria-label={`${item} ${channelLabel(channel)}`} className={`scheme-chip ${row?.[channel] ? 'selected' : ''}`} onClick={() => toggle(id, channel)}><span className="channel-check" aria-hidden="true">{row?.[channel] ? "✓" : ""}</span><ChannelIcon channel={channel} />{channelLabel(channel)}</button>)}</div></div></div>;
         })}</div>}
       </section>;
     })}</section>;
