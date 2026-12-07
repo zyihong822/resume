@@ -2456,3 +2456,7 @@ button:disabled {
 .binding-qr-grid p,.binding-limit{color:#7b8490;font-size:13px;line-height:1.8}
 .binding-limit{margin:18px 0 0}.binding-qr-grid strong{font-size:14px}
 @media(max-width:600px){.binding-qr-grid{grid-template-columns:1fr}}
+
+.wechat-preview-controls{margin:12px 0;color:#879189;font-size:12px}.wechat-preview-controls summary{cursor:pointer}.wechat-preview-controls button{margin:10px 8px 10px 0;padding:6px 12px;border:1px solid #dce5df;border-radius:4px;background:white;color:#53695b}
+
+.binding-qr-grid.single-qr{grid-template-columns:1fr}.wechat-preview-controls{position:fixed;right:18px;bottom:16px;z-index:1000;margin:0;background:#fff;border:1px solid #dce5df;border-radius:8px;padding:10px;box-shadow:0 4px 20px #0001;max-width:260px}.wechat-preview-controls[open] button{display:block;width:100%;text-align:left}.wechat-preview-controls p{font-size:12px;line-height:1.6}.wechat-preview-controls summary{color:#53695b}@media print{.wechat-preview-controls{display:none}}
