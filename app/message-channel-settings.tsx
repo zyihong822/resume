@@ -118,7 +118,7 @@ export default function MessageChannelSettings({ notices, todos }: { notices: Se
   }
   function toggle(id: string, channel: keyof Choice) {
     if (channel === 'site') return;
-    if (channel === 'wechat' && !config.items[id]?.wechat && (!config.recipients.length || !config.followed)) { setFeedback(!config.recipients.length ? (config.followed ? '请先完成微信授权绑定。' : '请先授权绑定微信，并关注「雕马快租」公众号。') : config.unfollowed ? '授权微信已取消关注「雕马快租」，暂无法接收提醒，请重新关注。' : '请先关注「雕马快租」公众号，再开启微信公众号通知。'); setModal('bind'); return; }
+    if (channel === 'wechat' && !config.items[id]?.wechat && (!config.recipients.length || !config.followed)) { setFeedback(''); setModal('bind'); return; }
     save({ ...config, scheme: 'custom', items: { ...config.items, [id]: { ...config.items[id], [channel]: !config.items[id][channel] } } });
   }
   function close() { dialog.current?.close(); setModal(null); setPendingChoice(null); }
