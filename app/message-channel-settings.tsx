@@ -138,7 +138,7 @@ export default function MessageChannelSettings({ notices, todos }: { notices: Se
           const id = `${group.key}:${item}`;
           const row = config.items[id];
           const rule = popupRules[item];
-          const channels = ['site', ...(group.key === 'orderProcess' && item !== '用户发票待上传' ? ['wechat'] : []), ...(rule ? ['popup'] : [])] as (keyof Choice)[];
+          const channels = ['site', ...(((group.key === 'orderProcess' && item !== '用户发票待上传') || (group.key === 'orderNotice' && item === '订单即将超时接单提醒')) ? ['wechat'] : []), ...(rule ? ['popup'] : [])] as (keyof Choice)[];
           const channelLabel = (channel: keyof Choice) => channel === 'site' ? '消息中心' : channel === 'wechat' ? '微信公众号' : channel === 'popup' ? 'PC端弹窗' : '短信通知';
           return <div className="scheme-row" key={id}><div className="scheme-row-label"><strong>{item}</strong>{rule && <button className="preview-link" onClick={() => setPreview(item)}>预览弹窗</button>}</div>{timingHints[item] && <p className="timing-hint">{timingHints[item]}</p>}<div className="scheme-channels"><span className="scheme-channels-label">通知渠道</span><div className="scheme-chips">{channels.map(channel => <button key={channel} type="button" disabled={!ready || channel === 'site'} aria-pressed={channel === 'site' || !!row?.[channel]} title={channel === 'site' ? '系统通知默认开启，不可关闭' : undefined} aria-label={`${item} ${channelLabel(channel)}`} className={`scheme-chip ${row?.[channel] ? 'selected' : ''}`} onClick={() => toggle(id, channel)}><span className="channel-check" aria-hidden="true">{row?.[channel] ? "✓" : ""}</span><ChannelIcon channel={channel} />{channelLabel(channel)}</button>)}</div></div></div>;
         })}</div>}

@@ -3,6 +3,7 @@ export const notificationExamples: Example[] = [];
 function add(category: Example['category'], title: string, contents: string[], route: string, params: string) {
   contents.forEach(content => notificationExamples.push({ category, title, content, route, params, actionLabel: '查看结果' }));
 }
+add('订单', '订单即将超时接单提醒', ['您有一笔订单DM202612080001待接单，距接单截止还剩15分钟，请尽快接单。'], '订单列表-待接单', 'status=WAIT_ACCEPT&orderId=DM202612080001');
 add('订单', '用户催发货通知', ['用户提醒订单DM202611270028尽快发货，请及时查看订单并安排发货。'], '订单列表', 'status=WAIT_SHIP&orderId=DM202611270028');
 add('订单', '售后订单处理通知', [
   '您有一笔订单DM202611240021的设备损坏赔付申请，金额200元，平台审核已通过。',

@@ -75,6 +75,7 @@ const todoPanelCategories: TodoPanelCategory[] = ['订单', '店铺'];
 const closeReasons = ['无需处理，已线下解决', '关注优先级较低', '其他原因'];
 const dayMs = 24 * 60 * 60 * 1000;
 const orderMessageTypeOptions = [
+  '订单即将超时接单提醒',
   '用户催发货通知',
   '售后订单处理通知',
   '订单取消通知', '预授权解约商家通知', '用户投诉平台介入处理结果', '用户投诉转平台处理结果',
@@ -116,7 +117,7 @@ const notificationSections: SettingSection<NotificationGroupKey>[] = [
     icon: '◫',
     title: '订单通知',
     subtitle: '订单全流程及售后相关提醒',
-    items: ['用户催发货通知', '售后订单处理通知', '订单取消通知', '预授权解约商家通知', '用户投诉平台介入处理结果', '用户投诉转平台处理结果'],
+    items: ['订单即将超时接单提醒', '用户催发货通知', '售后订单处理通知', '订单取消通知', '预授权解约商家通知', '用户投诉平台介入处理结果', '用户投诉转平台处理结果'],
   },
   {
     key: 'storeNotice',
@@ -716,7 +717,7 @@ function MessageCenter(props: {
                         查看详情
                       </button>
                     ) : (
-                      <button className="message-secondary-button" onClick={() => item.title === '用户催发货通知' ? props.onAction(item.id) : props.onRead(item.id)}>
+                      <button className="message-secondary-button" onClick={() => ['用户催发货通知', '订单即将超时接单提醒'].includes(item.title) ? props.onAction(item.id) : props.onRead(item.id)}>
                         查看详情
                       </button>
                     )}
@@ -1036,7 +1037,7 @@ function MessageQuickPanel(props: {
               <div className="notice-actions under">
                 <button
                   className="process"
-                  onClick={() => (item.detailType === 'announcement' ? props.onAnnouncement(item.id) : item.title === '用户催发货通知' ? props.onAction(item.id) : props.onRead(item.id))}
+                  onClick={() => (item.detailType === 'announcement' ? props.onAnnouncement(item.id) : ['用户催发货通知', '订单即将超时接单提醒'].includes(item.title) ? props.onAction(item.id) : props.onRead(item.id))}
                 >
                   查看详情
                 </button>
